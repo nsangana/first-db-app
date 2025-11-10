@@ -1,0 +1,42 @@
+command: [
+  "python", 
+  "app.py"
+]
+
+resources:
+  - name: serving_endpoint
+    serving_endpoint:
+      name: mas-d14ecd46-endpoint
+      permission: CAN_QUERY
+
+env:
+  - name: "SERVING_ENDPOINT"
+    value: "{{resources.serving_endpoint.name}}"
+  
+  # Dashboard 1 - Patients Demo
+  - name: "DASHBOARD_1_URL"
+    value: "https://adb-984752964297111.11.azuredatabricks.net/embed/dashboardsv3/01f060e9b6d31e48b45422f953df124a?o=984752964297111"
+  
+  - name: "DASHBOARD_1_NAME"
+    value: "Patients Demo"
+  
+  # Dashboard 2 - Genomics
+  - name: "DASHBOARD_2_URL"
+    value: "https://adb-984752964297111.11.azuredatabricks.net/embed/dashboardsv3/01f062fb62621160831ae4854abde1ce?o=984752964297111"
+  
+  - name: "DASHBOARD_2_NAME"
+    value: "Genomics"
+  
+  # Dashboard 3 (Optional - add more dashboards if needed)
+  - name: "DASHBOARD_3_URL"
+    value: ""
+  
+  - name: "DASHBOARD_3_NAME"
+    value: "Additional Dashboard"
+  
+  # Dashboard 4 (Optional - add more dashboards if needed)
+  - name: "DASHBOARD_4_URL"
+    value: ""
+  
+  - name: "DASHBOARD_4_NAME"
+    value: "Reports"
